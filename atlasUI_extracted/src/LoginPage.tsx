@@ -2,7 +2,7 @@
  * Login UI: email + password form, calls POST /auth/login, then onLogin(token, userId).
  * Optional register: POST /auth/register (same backend).
  */
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { DEFAULT_SCHOOL_ID } from "./api";
 
 const API_BASE = import.meta.env.VITE_ATLAS_API_URL ?? "http://localhost:8000";
@@ -30,7 +30,7 @@ function RegisterLink({ onRegister }: { onRegister: (token: string, userId: stri
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function handleRegister(e: React.FormEvent) {
+  async function handleRegister(e: FormEvent) {
     e.preventDefault();
     setError(null);
     if (!email.trim() || !password || !fullName.trim()) {
@@ -99,7 +99,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
     if (!email.trim() || !password) {
