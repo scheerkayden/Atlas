@@ -4,10 +4,10 @@
     "slug": "atlas",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "app/assets/images/Atlas Logo.png",
     "userInterfaceStyle": "light",
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "app/assets/images/Atlas Logo.png",
       "resizeMode": "contain",
       "backgroundColor": "#1F4E79"
     },
