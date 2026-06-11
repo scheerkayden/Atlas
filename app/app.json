@@ -13,7 +13,7 @@
     },
     "assetBundlePatterns": ["**/*"],
     "ios": { "supportsTablet": true, "bundleIdentifier": "com.atlas.student" },
-    "android": { "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#1F4E79" }, "package": "com.atlas.student" },
+    "android": { "adaptiveIcon": { "foregroundImage": "app/assets/images/Atlas Logo.png", "backgroundColor": "#1F4E79" }, "package": "com.atlas.student" },
     "scheme": "atlas"
   }
 }
