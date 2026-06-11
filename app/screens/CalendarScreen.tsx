@@ -12,14 +12,6 @@ const CATEGORY_COLORS: Record<string, string> = {
   personal: '#F9A825',
   dining: '#E65100',
 };
-const CATEGORY_LABELS: Record<string, string> = {
-  classes: 'Class',
-  school_events: 'School',
-  sports: 'Sports',
-  group: 'Group',
-  personal: 'Personal',
-  dining: 'Dining',
-};
 
 function getMonthDays(year: number, month: number) {
   const first = new Date(year, month, 1);
