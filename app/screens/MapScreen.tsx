@@ -11,7 +11,6 @@ const MAP_ASPECT = 1.2;
 const MAP_HEIGHT = SCREEN_WIDTH * MAP_ASPECT;
 
 export default function MapScreen() {
-  const [schoolId, setSchoolId] = useState<string | null>(null);
   const [locations, setLocations] = useState<any[]>([]);
   const [selectedLocation, setSelectedLocation] = useState<any | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
@@ -24,7 +23,6 @@ export default function MapScreen() {
     try {
       const profile = await apiGet<{ school_id: string }>(`/profile/${userId}`);
       const sid = profile?.school_id;
-      setSchoolId(sid || null);
       if (sid) {
         const data = await apiGet<any[]>(`/map/locations/school/${sid}`);
         setLocations(Array.isArray(data) ? data : []);
