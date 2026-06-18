@@ -37,9 +37,16 @@ export default function ProfileScreen() {
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
   const toggleCategory = (cat: string) => {
-    const next = prefs.includes(cat) ? prefs.filter(c => c !== cat) : [...prefs, cat];
+    const previous = prefs;
+    const next = previous.includes(cat) ? previous.filter(c => c !== cat) : [...previous, cat];
     setPrefs(next);
-    if (userId) apiPut(`/profile/${userId}/preferences`, { categories_visible: next }).catch(() => {});
+    if (userId) {
+      apiPut(`/profile/${userId}/preferences`, { categories_visible: next }).catch((err) => {
+        console.warn('Failed to save preferences', err);
+        setPrefs(previous);
+        Alert.alert('Could not save', 'Your preference change was not saved.');
+      });
+    }
   };
 
   if (!profile) return <View style={styles.centered}><Text>Loading...</Text></View>;
