@@ -91,8 +91,6 @@ export default function CalendarScreen() {
     setRefreshing(false);
   };
 
-  // No Realtime with SQLite; use pull-to-refresh to see new group events
-
   const days = getMonthDays(year, month);
   const monthLabel = new Date(year, month).toLocaleString('default', { month: 'long', year: 'numeric' });
   const dayEvents = selectedDate ? events.filter(e => {
