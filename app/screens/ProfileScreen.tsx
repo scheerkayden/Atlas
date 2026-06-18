@@ -27,10 +27,15 @@ export default function ProfileScreen() {
     try {
       const p = await apiGet<any>(`/profile/${userId}`);
       setProfile(p);
+    } catch (err) {
+      console.warn('Failed to load profile', { userId, err });
+      setProfile({ id: userId, email: '', full_name: '', role: 'student' });
+    }
+    try {
       const pr = await apiGet<{ categories_visible: string[] }>(`/profile/${userId}/preferences`);
       setPrefs(pr.categories_visible ?? DEFAULT_PREFS);
-    } catch {
-      setProfile({ id: userId, email: '', full_name: '', role: 'student' });
+    } catch (err) {
+      console.warn('Failed to load profile preferences', { userId, err });
     }
   }, [userId]);
 
