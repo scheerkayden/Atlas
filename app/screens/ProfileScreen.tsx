@@ -40,10 +40,6 @@ export default function ProfileScreen() {
     if (userId) apiPut(`/profile/${userId}/preferences`, { categories_visible: next }).catch(() => {});
   };
 
-  function signOut() {
-    authSignOut();
-  }
-
   if (!profile) return <View style={styles.centered}><Text>Loading...</Text></View>;
 
   return (
@@ -63,7 +59,7 @@ export default function ProfileScreen() {
         </View>
       ))}
 
-      <TouchableOpacity style={styles.signOutBtn} onPress={() => Alert.alert('Sign out', 'Are you sure?', [{ text: 'Cancel' }, { text: 'Sign out', style: 'destructive', onPress: signOut }])}>
+      <TouchableOpacity style={styles.signOutBtn} onPress={() => Alert.alert('Sign out', 'Are you sure?', [{ text: 'Cancel' }, { text: 'Sign out', style: 'destructive', onPress: authSignOut }])}>
         <Text style={styles.signOutText}>Sign out</Text>
       </TouchableOpacity>
     </ScrollView>
