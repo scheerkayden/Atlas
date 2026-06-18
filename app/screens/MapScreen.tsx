@@ -30,7 +30,7 @@ export default function MapScreen() {
     } catch {
       setLocations([]);
     }
-  }, []);
+  }, [userId]);
 
   useFocusEffect(useCallback(() => { load(); }, [load]));
 
