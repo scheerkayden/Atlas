@@ -13,9 +13,11 @@ const CATEGORY_LABELS: Record<string, string> = {
   dining: 'Dining',
 };
 
+const DEFAULT_PREFS = Object.keys(CATEGORY_LABELS);
+
 export default function ProfileScreen() {
   const [profile, setProfile] = useState<any>(null);
-  const [prefs, setPrefs] = useState<string[]>(['classes', 'school_events', 'sports', 'group', 'personal', 'dining']);
+  const [prefs, setPrefs] = useState<string[]>(DEFAULT_PREFS);
 
   const { session, signOut: authSignOut } = useAuth();
   const userId = session?.userId ?? null;
@@ -26,7 +28,7 @@ export default function ProfileScreen() {
       const p = await apiGet<any>(`/profile/${userId}`);
       setProfile(p);
       const pr = await apiGet<{ categories_visible: string[] }>(`/profile/${userId}/preferences`);
-      setPrefs(pr.categories_visible || prefs);
+      setPrefs(pr.categories_visible ?? DEFAULT_PREFS);
     } catch {
       setProfile({ id: userId, email: '', full_name: '', role: 'student' });
     }
