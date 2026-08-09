@@ -4,16 +4,16 @@
     "slug": "atlas",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "app/assets/images/Atlas Logo.png",
+    "icon": "./assets/images/Atlas Logo.PNG",
     "userInterfaceStyle": "light",
     "splash": {
-      "image": "app/assets/images/Atlas Logo.png",
+      "image": "./assets/images/Atlas Logo.PNG",
       "resizeMode": "contain",
       "backgroundColor": "#1F4E79"
     },
     "assetBundlePatterns": ["**/*"],
     "ios": { "supportsTablet": true, "bundleIdentifier": "com.atlas.student" },
-    "android": { "adaptiveIcon": { "foregroundImage": "app/assets/images/Atlas Logo.png", "backgroundColor": "#1F4E79" }, "package": "com.atlas.student" },
+    "android": { "adaptiveIcon": { "foregroundImage": "./assets/images/Atlas Logo.PNG", "backgroundColor": "#1F4E79" }, "package": "com.atlas.student" },
     "scheme": "atlas"
   }
 }
